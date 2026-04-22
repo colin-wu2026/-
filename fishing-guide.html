@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>台山风车塔海钓之旅</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif; background: #f5f7fa; line-height: 1.6; }
+.page { min-height: 100vh; padding: 20px; display: none; }
+.page.active { display: block; }
+.cover { background: linear-gradient(rgba(0,30,60,0.5), rgba(0,50,100,0.7)), url('https://b0.bdstatic.com/ugc/iYj4Y8DQfzcu4Yv8l1WbMw78d4aa2091b7e1b3cc557ed8b804c024.jpg'); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: white; }
+.cover-icon { font-size: 80px; margin-bottom: 20px; animation: float 3s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+.cover h1 { font-size: 32px; margin-bottom: 10px; text-shadow: 2px 2px 8px rgba(0,0,0,0.9); }
+.cover-subtitle { font-size: 18px; opacity: 0.95; margin-bottom: 40px; text-shadow: 1px 1px 4px rgba(0,0,0,0.8); }
+.cover-info { background: rgba(0,0,0,0.4); padding: 15px 25px; border-radius: 25px; font-size: 14px; backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.2); }
+.scroll-hint { position: absolute; bottom: 30px; animation: bounce 2s infinite; text-shadow: 1px 1px 2px rgba(0,0,0,0.8); }
+@keyframes bounce { 0%,20%,50%,80%,100% { transform: translateY(0); } 40% { transform: translateY(-10px); } 60% { transform: translateY(-5px); } }
+.card { background: white; border-radius: 16px; padding: 20px; margin-bottom: 15px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+.card-title { font-size: 18px; font-weight: 600; color: #1a1a1a; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
+.card-title span { font-size: 22px; }
+.fish-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.fish-item { background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 15px; border-radius: 12px; text-align: center; }
+.fish-icon { font-size: 36px; margin-bottom: 5px; }
+.fish-name { font-weight: 600; color: #333; font-size: 15px; }
+.fish-desc { font-size: 12px; color: #666; margin-top: 3px; }
+.timeline { position: relative; padding-left: 25px; }
+.timeline::before { content: ''; position: absolute; left: 8px; top: 5px; bottom: 5px; width: 2px; background: #e0e0e0; }
+.timeline-item { position: relative; margin-bottom: 20px; }
+.timeline-item::before { content: ''; position: absolute; left: -21px; top: 5px; width: 12px; height: 12px; background: #2a5298; border-radius: 50%; border: 2px solid white; box-shadow: 0 0 0 2px #2a5298; }
+.timeline-time { font-size: 13px; color: #2a5298; font-weight: 600; }
+.timeline-content { font-size: 15px; color: #333; margin-top: 3px; }
+.timeline-note { font-size: 12px; color: #999; margin-top: 2px; }
+.price-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.price-table th { background: #2a5298; color: white; padding: 12px 8px; text-align: left; }
+.price-table td { padding: 12px 8px; border-bottom: 1px solid #eee; }
+.price-table tr:nth-child(even) { background: #f8f9fa; }
+.highlight { color: #e74c3c; font-weight: 600; }
+.checklist { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.check-item { display: flex; align-items: center; gap: 8px; font-size: 14px; padding: 10px; background: #f8f9fa; border-radius: 8px; }
+.check-item::before { content: '✓'; width: 18px; height: 18px; background: #27ae60; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; }
+.cost-summary { background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%); color: white; padding: 20px; border-radius: 16px; text-align: center; }
+.cost-title { font-size: 14px; opacity: 0.9; margin-bottom: 5px; }
+.cost-amount { font-size: 36px; font-weight: 700; }
+.cost-unit { font-size: 16px; opacity: 0.8; }
+.page-indicator { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 100; }
+.page-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(0,0,0,0.2); transition: all 0.3s; }
+.page-dot.active { background: #2a5298; width: 24px; border-radius: 4px; }
+h2.section-title { font-size: 24px; color: #1a1a1a; margin-bottom: 20px; text-align: center; }
+.section-subtitle { text-align: center; color: #666; font-size: 14px; margin-bottom: 25px; }
+</style>
+</head>
+<body>
+<div class="page-indicator">
+<div class="page-dot active" data-page="0"></div>
+<div class="page-dot" data-page="1"></div>
+<div class="page-dot" data-page="2"></div>
+<div class="page-dot" data-page="3"></div>
+<div class="page-dot" data-page="4"></div>
+<div class="page-dot" data-page="5"></div>
+</div>
+<div class="page cover active" data-page="0">
+<div class="cover-icon">⚓</div>
+<h1>台山风车塔<br>海钓之旅</h1>
+<p class="cover-subtitle">48小时周末攻略 · 从乳鸽到深海</p>
+<div class="cover-info">🗓️ 周五出发 · 周六出海 · 周六回归</div>
+<div class="scroll-hint">👇 上滑开始</div>
+</div>
+<div class="page" data-page="1">
+<h2 class="section-title">🌊 目的地</h2>
+<p class="section-subtitle">广东近海热门钓点，水深40-60米</p>
+<div class="card">
+<div class="card-title"><span>🎯</span>目标鱼种</div>
+<div class="fish-grid">
+<div class="fish-item"><div class="fish-icon">🐟</div><div class="fish-name">金枪</div><div class="fish-desc">拉力之王</div></div>
+<div class="fish-item"><div class="fish-icon">🐠</div><div class="fish-name">石斑</div><div class="fish-desc">肉质鲜美</div></div>
+<div class="fish-item"><div class="fish-icon">🐡</div><div class="fish-name">黄鸡</div><div class="fish-desc">连杆爆箱</div></div>
+<div class="fish-item"><div class="fish-icon">🦈</div><div class="fish-name">红杉</div><div class="fish-desc">拍照出片</div></div>
+</div>
+</div>
+<div class="card">
+<div class="card-title"><span>📍</span>可转位钓点</div>
+<p style="font-size: 14px; color: #666; line-height: 1.8;">中广核变电站 · 中节能变电站 · 风车群<br>东凡石 · 西凡 · 虎仔 · 二窝岛<br>担干排 · 南鹏岛及周边暗排</p>
+</div>
+</div>
+<div class="page" data-page="2">
+<h2 class="section-title">⏰ 行程安排</h2>
+<div class="card">
+<div class="card-title"><span>🌙</span>周五 · 出发日</div>
+<div class="timeline">
+<div class="timeline-item"><div class="timeline-time">18:00</div><div class="timeline-content">🚗 下班出发</div><div class="timeline-note">建议2-3人拼车</div></div>
+<div class="timeline-item"><div class="timeline-time">19:30</div><div class="timeline-content">🍗 中山皇鸽餐厅</div><div class="timeline-note">招牌乳鸽必点！</div></div>
+<div class="timeline-item"><div class="timeline-time">22:30</div><div class="timeline-content">🏨 抵达台山入住</div><div class="timeline-note">住港口附近，方便早起</div></div>
+</div>
+</div>
+<div class="card">
+<div class="card-title"><span>☀️</span>周六 · 出海日</div>
+<div class="timeline">
+<div class="timeline-item"><div class="timeline-time">04:30</div><div class="timeline-content">⏰ 起床洗漱</div><div class="timeline-note">早餐吃易消化食物</div></div>
+<div class="timeline-item"><div class="timeline-time">05:00</div><div class="timeline-content">⚓ 登船出发</div><div class="timeline-note">航程60-70分钟</div></div>
+<div class="timeline-item"><div class="timeline-time">06:10</div><div class="timeline-content">🎣 抵达钓点开钓</div><div class="timeline-note">晨光正好，开口时机！</div></div>
+<div class="timeline-item"><div class="timeline-time">16:00</div><div class="timeline-content">🚤 返航回港</div><div class="timeline-note">满载鱼获回家</div></div>
+</div>
+</div>
+</div>
+<div class="page" data-page="3">
+<h2 class="section-title">⛴️ 海贼船队</h2>
+<div class="card">
+<div class="card-title"><span>🚢</span>船型选择</div>
+<table class="price-table">
+<tr><th>配置</th><th>单发动机船</th></tr>
+<tr><td>船长/船宽</td><td>9.3m / 2.3m</td></tr>
+<tr><td>乘坐人数</td><td>限5人</td></tr>
+<tr><td>GPS顶流+船钓</td><td class="highlight">¥2200</td></tr>
+</table>
+</div>
+<div class="card">
+<div class="card-title"><span>💰</span>附加费用</div>
+<table class="price-table">
+<tr><td>半钓半拖钓加收</td><td>+¥200</td></tr>
+<tr><td>全拖钓加收</td><td>+¥400</td></tr>
+<tr><td>加时1小时</td><td>+¥200</td></tr>
+<tr><td>冰块（必需）</td><td>¥50</td></tr>
+<tr><td>鱼干腊味煲仔饭</td><td>¥100（5人份）</td></tr>
+</table>
+</div>
+</div>
+<div class="page" data-page="4">
+<h2 class="section-title">🎒 装备清单</h2>
+<div class="card">
+<div class="card-title"><span>🛠️</span>钓具租赁（渔具店）</div>
+<p style="font-size: 15px; margin-bottom: 10px;"><span class="highlight">全套80元/天</span></p>
+<p style="font-size: 13px; color: #666;">包含：钓竿、渔轮、线组、铅坠<br>配件：钩子、铁板、诱饵店内采购</p>
+</div>
+<div class="card">
+<div class="card-title"><span>✅</span>自备物品</div>
+<div class="checklist">
+<div class="check-item">换洗衣物2套</div>
+<div class="check-item">防晒霜SPF50+</div>
+<div class="check-item">防晒袖套</div>
+<div class="check-item">手套</div>
+<div class="check-item">宽檐帽</div>
+<div class="check-item">防滑溯溪鞋</div>
+<div class="check-item">晕船药</div>
+<div class="check-item">充电宝</div>
+</div>
+</div>
+</div>
+<div class="page" data-page="5">
+<h2 class="section-title">💰 费用预估</h2>
+<p class="section-subtitle">按3人拼单发船计算</p>
+<div class="card">
+<table class="price-table">
+<tr><td>🚗 油费过路费</td><td>约¥150-200/人</td></tr>
+<tr><td>🍗 乳鸽晚餐</td><td>约¥80/人</td></tr>
+<tr><td>🏨 台山住宿</td><td>约¥100-150/人</td></tr>
+<tr><td>⛴️ 船费（2200÷3）</td><td>约¥733/人</td></tr>
+<tr><td>🧊 冰块</td><td>约¥17/人（分摊）</td></tr>
+<tr><td>🎣 钓具租赁</td><td>¥80/人</td></tr>
+<tr><td>🍱 午餐煲仔饭</td><td>约¥33/人</td></tr>
+</table>
+</div>
+<div class="cost-summary">
+<div class="cost-title">人均总费用</div>
+<div class="cost-amount">¥1270-1520</div>
+</div>
+</div>
+<script>
+let currentPage = 0;
+const totalPages = 6;
+function showPage(index) {
+if (index < 0 || index >= totalPages) return;
+document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+document.querySelectorAll('.page-dot').forEach(d => d.classList.remove('active'));
+document.querySelector('.page[data-page="'+index+'"]').classList.add('active');
+document.querySelector('.page-dot[data-page="'+index+'"]').classList.add('active');
+currentPage = index;
+}
+document.querySelectorAll('.page-dot').forEach(dot => {
+dot.addEventListener('click', () => showPage(parseInt(dot.dataset.page)));
+});
+
+// 手机触摸滑动
+let startY = 0;
+document.addEventListener('touchstart', e => startY = e.touches[0].clientY);
+document.addEventListener('touchend', e => {
+const endY = e.changedTouches[0].clientY;
+const diff = startY - endY;
+if (Math.abs(diff) > 50) {
+if (diff > 0) showPage(currentPage + 1);
+else showPage(currentPage - 1);
+}
+});
+
+// 电脑鼠标滚轮
+let wheelTimeout;
+document.addEventListener('wheel', e => {
+clearTimeout(wheelTimeout);
+wheelTimeout = setTimeout(() => {
+if (e.deltaY > 0) showPage(currentPage + 1);
+else showPage(currentPage - 1);
+}, 200);
+});
+</script>
+</body>
+</html>
